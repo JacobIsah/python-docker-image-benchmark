@@ -1,0 +1,14 @@
+[project]
+name = "salesapi"
+version = "0.1.0"
+description = "Small data API used to benchmark Python Docker builds"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pandas",
+    "pyarrow",
+]
+
+[tool.poetry]
+package-mode = false
