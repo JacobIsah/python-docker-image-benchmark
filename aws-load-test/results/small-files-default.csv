@@ -1,0 +1,2 @@
+server,setup,endpoint,run,users,rps,p95_ms,p99_ms,err_pct
+small-files-default,w1,/health,1,1200,162.4890762125174,10000.9458196,10001.1413897,48.17749603803487

@@ -63,3 +63,7 @@ Please open an issue with your machine, OS and `results/summary.md`. Results fro
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Also in this repo
+
+[AWS load test](aws-load-test/README.md): how many users the slim image serves on a $7, $14 and $71 EC2 server, and where each one breaks.

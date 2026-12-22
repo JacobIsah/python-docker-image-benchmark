@@ -1,0 +1,2 @@
+server,setup,endpoint,run,users,rps,p95_ms,p99_ms,err_pct
+small-files-raised,w1,/health,1,1200,1052.9691271547763,241.0138958,522.7039653999999,0

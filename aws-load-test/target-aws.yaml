@@ -1,0 +1,13 @@
+#cloud-config
+# Target: Monday's slim image twice, so no restart is needed between setups:
+# port 8001 = 1 uvicorn worker (as shipped), port 8002 = 1 worker per vCPU. Only one is loaded at a time.
+# Safety: the server shuts down (and is terminated) by itself after 4 hours.
+package_update: true
+packages: [docker.io, git]
+runcmd:
+  - shutdown -h +240
+  - systemctl enable --now docker
+  - git clone --depth 1 https://github.com/JacobIsah/python-docker-image-benchmark /root/bench
+  - cd /root/bench && docker build -t pydock -f dockerfiles/2-slim-pip.Dockerfile project
+  - docker run -d --name w1 -p 8001:8000 pydock
+  - docker run -d --name wn -p 8002:8000 pydock uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers $(nproc)
